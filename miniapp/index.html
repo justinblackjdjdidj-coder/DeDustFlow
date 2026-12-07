@@ -1,0 +1,585 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DustFlow — DUST Miner</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <script src="https://unpkg.com/@tonconnect/ui@latest/dist/tonconnect-ui.min.js"></script>
+</head>
+
+<body>
+<div class="app">
+
+    <!-- HEADER -->
+    <header class="app-header">
+        <div class="brand">
+            <div class="brand-mark dust-mark">D</div>
+            <div>
+                <p class="eyebrow">DUST ECOSYSTEM</p>
+                <h1>Dust<span>Flow</span></h1>
+            </div>
+        </div>
+
+        <button class="level-badge" id="open-levels" type="button" aria-label="Open levels">
+            <span>LEVEL</span>
+            <strong id="header-level">1</strong>
+        </button>
+    </header>
+
+    <main>
+
+        <button type="button" data-page="levels" id="levels-nav-trigger" hidden></button>
+
+        <!-- MINING -->
+        <section class="page active" id="page-mining">
+
+            <div class="intro-row">
+                <div>
+                    <p class="eyebrow gold">YOUR MINING OVERVIEW</p>
+                    <h2 class="page-title">Mining</h2>
+                </div>
+
+                <span class="live-pill">
+                    <i></i> ACCOUNT
+                </span>
+            </div>
+
+            <p class="page-copy">
+                Follow your mining progress, track your rate, and collect
+                the DUST recorded in your account.
+            </p>
+
+            <div class="balance-card">
+                <div class="balance-top">
+                    <span class="card-label">DUST BALANCE</span>
+                    <span class="balance-chip">IN-APP BALANCE</span>
+                </div>
+
+                <div class="balance-number">
+                    <strong id="balance">0.0000</strong>
+                    <span class="dust-symbol">DUST</span>
+                </div>
+
+                <div class="balance-footer">
+                    <span>Mining rate</span>
+                    <strong id="mining-rate">5 DUST/hour</strong>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card blue-accent">
+                    <span>Current level</span>
+                    <strong id="current-level">1</strong>
+                    <small>Mining rank</small>
+                </div>
+
+                <div class="stat-card purple-accent">
+                    <span>Multiplier</span>
+                    <strong id="multiplier">×1.00</strong>
+                    <small>Rate boost</small>
+                </div>
+            </div>
+
+            <div class="mining-card active-mining">
+                <div class="section-heading">
+                    <div class="heading-icon gold-icon">⌬</div>
+
+                    <div class="heading-text">
+                        <h2>Active Mining</h2>
+                        <span class="running-label" id="mining-status">
+                            <i></i> Inactive
+                        </span>
+                    </div>
+
+                    <span class="cycle-tag">24H CYCLE</span>
+                </div>
+
+                <div class="mined-number">
+                    <strong id="mined-amount">0.0000</strong>
+                    <span>DUST</span>
+                </div>
+
+                <div class="progress-track">
+                    <div class="progress-fill" id="mining-progress"></div>
+                </div>
+
+                <div class="progress-details">
+                    <span id="cycle-time">0 / 24 hours</span>
+                    <span class="progress-caption">Cycle progress</span>
+                </div>
+
+                <button id="mining-button" class="primary-button">
+                    Start mining
+                </button>
+
+                <p id="mining-message" class="message"></p>
+            </div>
+
+            <div class="stats-grid three">
+                <div class="mini-stat">
+                    <span class="mini-icon gold">ϟ</span>
+                    <small>Hourly</small>
+                    <strong id="hourly-rate">5.00</strong>
+                    <em>DUST</em>
+                </div>
+
+                <div class="mini-stat">
+                    <span class="mini-icon green">▦</span>
+                    <small>Daily</small>
+                    <strong id="daily-rate">120</strong>
+                    <em>DUST</em>
+                </div>
+
+                <div class="mini-stat">
+                    <span class="mini-icon purple">↗</span>
+                    <small>Boost</small>
+                    <strong id="boost-rate">×1.00</strong>
+                    <em>multiplier</em>
+                </div>
+            </div>
+
+            <div class="info-panel blue-panel">
+                <span class="panel-symbol">ⓘ</span>
+                <div>
+                    <strong>Mining cycle</strong>
+                    <p>
+                        Your cycle runs for up to 24 hours. Rewards are
+                        calculated from your account level and mining
+                        start time.
+                    </p>
+                </div>
+            </div>
+
+            <div class="quick-actions">
+                <button class="action-card" data-page="vault">
+                    <span>⬆</span>
+                    <strong>Vault</strong>
+                </button>
+
+                <button class="action-card" data-page="friends">
+                    <span>♧</span>
+                    <strong>Friends</strong>
+                </button>
+
+                <button class="action-card" data-page="wallet">
+                    <span>◇</span>
+                    <strong>Wallet</strong>
+                </button>
+            </div>
+        </section>
+
+
+        <!-- SWAP / MARKET -->
+        <section class="page" id="page-levels">
+            <div class="page-heading">
+                <p class="eyebrow gold">DUST PROGRESSION</p>
+                <h2 class="page-title">Mining Levels</h2>
+                <p class="page-copy">Explore every milestone, compare mining multipliers and track your progress.</p>
+            </div>
+            <div class="level-overview-card">
+                <div><span>CURRENT LEVEL</span><strong id="levels-current">1</strong></div>
+                <div><span>MINING RATE</span><strong id="levels-rate">5 DUST/h</strong></div>
+                <div><span>DAILY OUTPUT</span><strong id="levels-daily">120 DUST</strong></div>
+            </div>
+            <div class="level-filter-row">
+                <button class="level-filter active" data-level-filter="all">All levels</button>
+                <button class="level-filter" data-level-filter="early">1–10</button>
+                <button class="level-filter" data-level-filter="mid">15–50</button>
+                <button class="level-filter" data-level-filter="high">60–200</button>
+            </div>
+            <div id="levels-list" class="levels-list"></div>
+            <button class="secondary-button" data-page="mining">Back to mining</button>
+        </section>
+
+        <section class="page" id="page-swap">
+
+            <div class="page-heading">
+                <p class="eyebrow cyan">DUST MARKET</p>
+                <h2 class="page-title">DUST / TON</h2>
+                <p class="page-copy">
+                    View available market information for the DeDust DUST
+                    token. Market prices may change.
+                </p>
+            </div>
+
+            <div class="balance-card market-card">
+                <div class="balance-top">
+                    <span class="card-label">DUST MARKET PRICE</span>
+                    <span class="balance-chip">LIVE DATA</span>
+                </div>
+
+                <div class="balance-number">
+                    <strong id="market-price">—</strong>
+                    <span>TON / DUST</span>
+                </div>
+
+                <div class="balance-footer">
+                    <span>24-hour change</span>
+                    <strong id="market-change">—</strong>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <span>Liquidity</span>
+                        <strong id="market-liquidity">—</strong>
+                        <small>Market data</small>
+                    </div>
+
+                    <div class="stat-card">
+                        <span>24h volume</span>
+                        <strong id="market-volume">—</strong>
+                        <small>Market data</small>
+                    </div>
+                </div>
+
+                <p id="market-source" class="message">
+                    Loading market information…
+                </p>
+            </div>
+
+            <div class="swap-card">
+                <div class="swap-label">QUOTE PREVIEW (NO TRANSACTION)</div>
+                <label class="swap-label" for="swap-asset">YOU PAY</label>
+                <div class="swap-amount-row">
+                    <input id="swap-amount" type="number" min="0.000000001" step="any" value="1" aria-label="Swap amount">
+                    <select id="swap-asset" aria-label="Pay asset">
+                        <option value="TON">TON</option>
+                        <option value="DUST">DUST</option>
+                    </select>
+                </div>
+
+                <div class="amount-presets">
+                    <button type="button">0.1</button>
+                    <button type="button">0.5</button>
+                    <button type="button">1</button>
+                    <button type="button">5</button>
+                    <button type="button">10</button>
+                </div>
+
+                <div class="swap-divider">⇅</div>
+
+                <div class="swap-label">YOU RECEIVE</div>
+
+                <div class="swap-amount-row">
+                    <strong id="swap-output">—</strong>
+                    <span class="coin-pill dust-pill">
+                        <span class="dust-mini-mark">D</span>
+                        DUST
+                    </span>
+                </div>
+
+                <div class="swap-note">
+                    <span>ⓘ</span>
+                    <p>
+                        The swap interface is a preview. No wallet
+                        transaction or token exchange is enabled.
+                    </p>
+                </div>
+
+                <button class="primary-button" id="swap-button">
+                    Get quote (preview)
+                </button>
+
+                <p id="swap-message" class="message">
+                    Swap is not enabled.
+                </p>
+            </div>
+
+            <div class="info-panel purple-panel">
+                <span class="panel-symbol">◇</span>
+                <div>
+                    <strong>Token identity</strong>
+                    <p>
+                        This interface refers to the DeDust DUST token
+                        on TON. Your mining balance is an in-app record
+                        and is not automatically an on-chain token.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- MENU -->
+        <section class="page" id="page-menu">
+
+            <div class="page-heading">
+                <p class="eyebrow gold">DUSTFLOW HUB</p>
+                <h2 class="page-title">Menu</h2>
+                <p class="page-copy">
+                    Explore your progression, community, and account tools.
+                </p>
+            </div>
+
+            <div class="language-panel"><label for="language-select">LANGUAGE</label>
+                <select id="language-select" aria-label="Choose language">
+                    <option value="en">🇬🇧 English</option><option value="es">🇪🇸 Español</option>
+                    <option value="fr">🇫🇷 Français</option><option value="ru">🇷🇺 Русский</option>
+                    <option value="pt">🇵🇹 Português</option><option value="ar">🇸🇦 العربية</option>
+                </select></div>
+            <button class="menu-link" data-page="vault">
+                <span class="menu-icon gold-bg">⬆</span>
+                <span>
+                    <strong>DUST Vault</strong>
+                    <small>Levels and upgrade details</small>
+                </span>
+                <b>›</b>
+            </button>
+
+            <button class="menu-link" data-page="friends">
+                <span class="menu-icon purple-bg">♧</span>
+                <span>
+                    <strong>Friends & Referrals</strong>
+                    <small>Your invitation network</small>
+                </span>
+                <b>›</b>
+            </button>
+
+            <button class="menu-link" data-page="wallet">
+                <span class="menu-icon gold-bg">◇</span>
+                <span>
+                    <strong>Wallet & Payouts</strong>
+                    <small>Wallet connection and account history</small>
+                </span>
+                <b>›</b>
+            </button>
+
+            <button class="menu-link" data-page="swap">
+                <span class="menu-icon cyan-bg">⇅</span>
+                <span>
+                    <strong>DUST Market</strong>
+                    <small>Market information and swap preview</small>
+                </span>
+                <b>›</b>
+            </button>
+        </section>
+
+
+        <!-- VAULT -->
+        <section class="page" id="page-vault">
+            <div class="page-heading">
+                <p class="eyebrow green">DUST ECOSYSTEM</p>
+                <h2 class="page-title">DUST Vault</h2>
+                <p class="page-copy">Your progression hub. Track your vault level, review milestones and view the next upgrade requirement.</p>
+            </div>
+            <div class="vault-hero">
+                <div class="vault-emblem">⬡</div><span>YOUR VAULT LEVEL</span>
+                <strong id="vault-level">1</strong><small>Maximum level · 200</small>
+                <div class="vault-stat-strip">
+                    <div><small>Mining rate</small><b id="vault-rate">5 DUST/h</b></div>
+                    <div><small>Next milestone</small><b id="next-level">2</b></div>
+                </div>
+            </div>
+            <div class="mining-card vault-upgrade-card">
+                <div class="section-heading"><div class="heading-icon green-icon">⬆</div><div class="heading-text"><h2>Next milestone</h2><span class="muted">Review your progression requirements</span></div></div>
+                <div class="upgrade-row"><span>Target level</span><strong id="vault-target-level">2</strong></div>
+                <div class="upgrade-row"><span>Upgrade requirement</span><strong class="gold-text" id="upgrade-price">2 TON</strong></div>
+                <button class="primary-button" id="upgrade-button">View upgrade</button>
+                <p id="upgrade-message" class="message">Upgrade details are available for review.</p>
+                <button class="secondary-button" id="test-payment-button">View payment record options</button>
+                <p id="payment-message" class="message"></p>
+            </div>
+            <div class="vault-info-grid">
+                <div class="vault-info-tile"><span>✦</span><b>Progression</b><small>Advance through level milestones</small></div>
+                <div class="vault-info-tile"><span>◈</span><b>Mining boost</b><small>Higher levels increase your mining rate</small></div>
+            </div>
+            <div class="info-panel green-panel"><span class="panel-symbol">ⓘ</span><div><strong>Vault overview</strong><p>Your vault dashboard tracks your level and the requirements associated with your next milestone. Payment actions reflect the functionality available in your account.</p></div></div>
+        </section>
+
+
+        <!-- FRIENDS -->
+        <section class="page" id="page-friends">
+
+            <div class="page-heading">
+                <p class="eyebrow purple">GROW THE NETWORK</p>
+                <h2 class="page-title">Friends</h2>
+                <p class="page-copy">
+                    Invite people into the DustFlow community and
+                    follow your referral activity.
+                </p>
+            </div>
+
+            <div class="balance-card referral-card">
+                <span class="card-label">YOUR REFERRALS</span>
+
+                <div class="balance-number">
+                    <strong id="referral-count">0</strong>
+                    <span>FRIENDS</span>
+                </div>
+
+                <div class="balance-footer">
+                    <span>Referral network</span>
+                    <strong class="purple-text">DUST COMMUNITY</strong>
+                </div>
+            </div>
+
+            <div class="mining-card">
+                <div class="section-heading">
+                    <div class="heading-icon purple-icon">♧</div>
+
+                    <div class="heading-text">
+                        <h2>Invite friends</h2>
+                        <span class="muted">Share your invitation</span>
+                    </div>
+                </div>
+
+                <p class="page-copy">
+                    Your referral code and share link will appear here
+                    when the referral feature is connected.
+                </p>
+
+                <button class="secondary-button" id="invite-button">
+                    Invite friends
+                </button>
+
+                <p id="invite-message" class="message"></p>
+            </div>
+
+            <div class="info-panel purple-panel">
+                <span class="panel-symbol">ⓘ</span>
+                <div>
+                    <strong>Referral rules</strong>
+                    <p>
+                        Referral rewards will be displayed only after
+                        their rules and eligibility are implemented.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- WALLET -->
+        <section class="page" id="page-wallet">
+
+            <div class="page-heading">
+                <p class="eyebrow gold">TON ECOSYSTEM</p>
+                <h2 class="page-title">Wallet & Payouts</h2>
+                <p class="page-copy">
+                    Review wallet connection and payout status.
+                </p>
+            </div>
+
+            <div class="mining-card wallet-card">
+                <div class="section-heading">
+                    <div class="heading-icon gold-icon">◇</div>
+
+                    <div class="heading-text">
+                        <h2>TON Wallet</h2>
+                        <span class="muted" id="wallet-status">
+                            Wallet not connected
+                        </span>
+                    </div>
+                </div>
+
+                <button class="primary-button" id="connect-wallet">
+                    Connect TON Wallet
+                </button>
+
+                <p id="wallet-message" class="message">
+                    Wallet connection is not enabled yet.
+                </p>
+            </div>
+
+            <div class="mining-card">
+                <div class="section-heading">
+                    <div class="heading-icon green-icon">↗</div>
+
+                    <div class="heading-text">
+                        <h2>Withdraw DUST</h2>
+                        <span class="muted">Payout requirements</span>
+                    </div>
+                </div>
+
+                <div class="upgrade-row">
+                    <span>Minimum eligible level</span>
+                    <strong>20</strong>
+                </div>
+
+                <label class="swap-label" for="withdraw-amount">Request amount (in-app DUST)</label>
+                <input id="withdraw-amount" type="number" min="10000" step="0.0001" placeholder="Minimum 10,000 DUST">
+                <button class="secondary-button" id="withdraw-button">
+                    Record test withdrawal request
+                </button>
+
+                <p id="withdraw-message" class="message">
+                    Withdrawals are not enabled.
+                </p>
+            </div>
+
+            <div class="mining-card">
+                <div class="section-heading">
+                    <div class="heading-icon purple-icon">≡</div>
+                    <div class="heading-text"><h2>Account history</h2><span class="muted">Internal ledger records</span></div>
+                </div>
+                <button class="secondary-button" id="history-button">Load transaction history</button>
+                <p id="history-message" class="message">History has not been loaded.</p>
+            </div>
+
+            <div class="info-panel gold-panel">
+                <span class="panel-symbol">ⓘ</span>
+                <div>
+                    <strong>Wallet security</strong>
+                    <p>
+                        Never share your wallet recovery phrase
+                        or private keys with DustFlow.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+
+    <section id="channel-gate" class="channel-gate" hidden aria-modal="true" role="dialog" aria-labelledby="channel-gate-title">
+        <div class="channel-gate-card">
+            <div class="channel-gate-icon">✦</div>
+            <h2 id="channel-gate-title">Join the DustFlow Channel</h2>
+            <p>Join our official channel to continue using DustFlow and receive important announcements.</p>
+            <a id="channel-join-link" class="primary-button channel-join-link" href="https://t.me/DEDUSTFLOWofficialchannel" target="_blank" rel="noopener">Join Official Channel</a>
+            <button id="channel-check-button" class="secondary-button" type="button">I've joined — Check Again</button>
+            <p id="channel-gate-message" class="message" aria-live="polite">Membership is checked when you open DustFlow.</p>
+        </div>
+    </section>
+
+    <!-- BOTTOM NAVIGATION -->
+    <nav class="bottom-nav">
+        <button class="nav-button active" data-page="mining">
+            <span>⌬</span>
+            <small>Mining</small>
+        </button>
+
+        <button class="nav-button" data-page="swap">
+            <span>⇅</span>
+            <small>Market</small>
+        </button>
+
+        <button class="nav-button menu-nav" data-page="menu">
+            <span>▦</span>
+            <small>Menu</small>
+        </button>
+
+        <button class="nav-button" data-page="friends">
+            <span>♧</span>
+            <small>Friends</small>
+        </button>
+
+        <button class="nav-button" data-page="wallet">
+            <span>◇</span>
+            <small>Wallet</small>
+        </button>
+    </nav>
+
+    <div id="connection-message" class="connection-message">
+        Connecting to DustFlow...
+    </div>
+
+</div>
+
+<script src="config.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

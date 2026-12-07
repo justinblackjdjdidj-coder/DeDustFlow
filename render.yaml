@@ -1,0 +1,25 @@
+
+services:
+  - type: web
+    name: dustflow-api-test
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.api:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.11
+      - key: BOT_TOKEN
+        sync: false
+      - key: BOT_USERNAME
+        sync: false
+      - key: ADMIN_TELEGRAM_IDS
+        value: "7720120426,8840647025"
+      - key: REQUIRED_CHANNEL
+        value: "@DEDUSTFLOWofficialchannel"
+      - key: CHANNEL_JOIN_URL
+        value: "https://t.me/DEDUSTFLOWofficialchannel"
+      - key: DUSTFLOW_DATABASE_PATH
+        value: "/var/data/dustflow.db"
+      - key: MINIAPP_ORIGINS
+        value: "https://shy-feather-b352.dustflow.workers.dev"

@@ -1,0 +1,38 @@
+{
+  "note": "Hand-written fixture shaped like a toncenter /getTransactions response. Not a real payment. Used only by FixtureProvider so the verification code can be exercised with no network.",
+  "wallet_public_keys": {},
+  "transactions": [
+    {
+      "transaction_id": {
+        "hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "lt": "471234560001"
+      },
+      "in_msg": {
+        "destination": "0:1111111111111111111111111111111111111111111111111111111111111111",
+        "source": "0:2222222222222222222222222222222222222222222222222222222222222222",
+        "value": "2000000000",
+        "message": "DF-UP-EXAMPLECODE"
+      },
+      "confirmations": 12,
+      "success": true,
+      "aborted": false,
+      "utime": 1765000000
+    },
+    {
+      "transaction_id": {
+        "hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "lt": "471234560002"
+      },
+      "in_msg": {
+        "destination": "0:1111111111111111111111111111111111111111111111111111111111111111",
+        "source": "0:2222222222222222222222222222222222222222222222222222222222222222",
+        "value": "1000000000",
+        "message": "DF-SWAP-EXAMPLECODE"
+      },
+      "confirmations": 3,
+      "success": true,
+      "aborted": false,
+      "utime": 1765000100
+    }
+  ]
+}
